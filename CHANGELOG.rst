@@ -50,6 +50,8 @@ Fixed
   ``ModelData._validate``, which ran every time a ``ModelData`` was created.
 - ``ModelData.from_config`` now accepts a ``pathlib.Path`` (previously only a
   ``str`` worked, despite the type hint).
+- ``FFTVis(precision=1)`` now defaults to ``eps=1e-6`` instead of fftvis' default
+  of 6e-8, which finufft >= 2.6 rejects as below float32 machine epsilon.
 
 v4.1.0 [2023.06.26]
 ===================
