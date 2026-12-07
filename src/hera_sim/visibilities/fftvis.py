@@ -79,6 +79,16 @@ class FFTVis(VisibilitySimulator):
             self._real_dtype = float
             self._complex_dtype = complex
 
+        if precision == 1:
+            # finufft >= 2.6 raises an error (rather than warning and carrying on) if
+            # the requested tolerance is below what is attainable in float32. fftvis'
+            # default for single precision (6e-8) is below float32 machine epsilon
+            # (~1.2e-7), so it is now always rejected. Use finufft's own default
+            # tolerance of 1e-6 instead, which is achievable in float32 and gives
+            # errors comparable to the float32-limited results from the old default.
+            # A user-supplied ``eps`` is passed through untouched.
+            kwargs.setdefault("eps", 1e-6)
+
         self.mpi_comm = mpi_comm
         self.kwargs = kwargs
 

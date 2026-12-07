@@ -105,3 +105,12 @@ def test_snap_positions():
         snapped.uvdata.telescope.antenna_positions,
         unsnapped.uvdata.telescope.antenna_positions,
     )
+
+
+def test_single_precision_default_eps():
+    """finufft >= 2.6 rejects tolerances below float32 machine epsilon."""
+    eps = FFTVis(precision=1).kwargs["eps"]
+    assert eps >= np.finfo(np.float32).eps
+    # A user-supplied eps is respected, and double precision is left to fftvis.
+    assert FFTVis(precision=1, eps=1e-3).kwargs["eps"] == 1e-3
+    assert "eps" not in FFTVis(precision=2).kwargs
